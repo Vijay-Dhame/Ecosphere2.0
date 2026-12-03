@@ -1,0 +1,11 @@
+.git
+**/.env
+**/.env.*
+**/__pycache__
+**/node_modules
+**/dist
+**/*.pyc
+data/chroma_db
+data/rag/corpus
+reports
+uploads

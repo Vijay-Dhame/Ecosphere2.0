@@ -1,0 +1,60 @@
+fastapi>=0.115.2,<1
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+pydantic-core>=2.18.0
+
+# Database
+sqlalchemy[asyncio]>=2.0.30
+asyncpg>=0.29.0
+alembic>=1.13.0
+
+# Auth
+python-jose[cryptography]>=3.3.0
+passlib[bcrypt]>=1.7.4
+bcrypt>=4.0,<4.1
+email-validator>=2.0
+python-multipart>=0.0.9
+
+# HTTP
+httpx[socks]>=0.27.0
+
+# LLM / Agents
+langchain>=0.3.0
+langchain-core>=1.0,<2
+langchain-groq>=0.2.0
+langchain-ollama>=1.0,<2
+langchain-text-splitters>=0.3.0
+langgraph>=0.2.0
+groq>=0.11.0
+
+# RAG
+chromadb>=0.5.0
+sentence-transformers>=3.0.0,<6
+pymupdf>=1.24.0
+
+# ML
+lightgbm>=4.4.0
+scikit-learn>=1.5.0
+pandas>=2.2.0
+numpy>=1.26.0
+joblib>=1.4.0
+
+# Scheduling
+apscheduler>=3.10.4,<4
+
+# Logging
+structlog>=24.1.0
+
+# Rate limiting
+slowapi>=0.1.9
+
+# Reports
+weasyprint>=62.0
+
+# Monitoring
+motor>=3.5.0          # MongoDB async
+pymongo>=4.8.0
+
+# Utils
+python-dotenv>=1.0.0

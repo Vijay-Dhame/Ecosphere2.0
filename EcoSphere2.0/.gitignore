@@ -1,0 +1,54 @@
+# EcoSphere AI
+
+# Environment
+.env
+*.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+*.pyc
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# ML model artifacts (large)
+data/models/artifacts/*.pkl
+data/models/artifacts/*.joblib
+data/models/artifacts/*.pt
+data/models/artifacts/*.h5
+!data/models/artifacts/.gitkeep
+
+# ChromaDB local store
+data/chroma_db/
+
+# Uploaded PDFs / generated reports (don't commit)
+backend/uploads/
+backend/reports/output/
+data/rag/corpus/downloaded/
+
+# Logs
+*.log
+logs/
+
+# Docker
+.docker/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

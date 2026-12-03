@@ -1,0 +1,243 @@
+/* Offline-safe font stack — no external network request */
+/* Fraunces → Georgia fallback | IBM Plex Sans → system-ui | IBM Plex Mono → Consolas */
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties (design tokens) ───────────────────────────────── */
+:root {
+  /* Light mode */
+  --color-bg:           #F7F5F0;
+  --color-bg-subtle:    #EEE9E0;
+  --color-bg-surface:   #FFFFFF;
+  --color-bg-elevated:  #FAFAF7;
+
+  --color-border:       #D6D0C6;
+  --color-border-subtle:#E8E3D9;
+
+  --color-text:         #1C2826;
+  --color-text-muted:   #4A5E5A;
+  --color-text-subtle:  #7A9490;
+
+  --color-primary:      #2D4A3E;
+  --color-primary-hover:#1F3530;
+  --color-accent:       #D97706;
+  --color-accent-hover: #B45309;
+  --color-danger:       #C73010;
+  --color-warning:      #D97706;
+  --color-success:      #2D6A5C;
+
+  --color-sidebar-bg:   #F0EDE6;
+  --color-sidebar-text: #1C2826;
+
+  --shadow-card:        0 1px 3px 0 rgba(28,40,38,0.08), 0 1px 2px -1px rgba(28,40,38,0.06);
+  --shadow-elevated:    0 4px 6px -1px rgba(28,40,38,0.10), 0 2px 4px -2px rgba(28,40,38,0.08);
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+}
+
+.dark {
+  /* Real dark mode — dark charcoal/slate, NOT pure black */
+  --color-bg:           #141F1C;
+  --color-bg-subtle:    #1A2825;
+  --color-bg-surface:   #1E2F2C;
+  --color-bg-elevated:  #243530;
+
+  --color-border:       #2A3D38;
+  --color-border-subtle:#223430;
+
+  --color-text:         #D8DDD9;   /* slightly desaturated, not pure white */
+  --color-text-muted:   #8FA9A2;
+  --color-text-subtle:  #547872;
+
+  --color-primary:      #4E9080;
+  --color-primary-hover:#74A898;
+  --color-accent:       #F9A215;
+  --color-accent-hover: #FBB838;
+  --color-danger:       #FF8A75;
+  --color-warning:      #F9A215;
+  --color-success:      #74A898;
+
+  --color-sidebar-bg:   #111A18;
+  --color-sidebar-text: #B4C3BE;
+
+  --shadow-card:        0 1px 3px 0 rgba(0,0,0,0.3), 0 1px 2px -1px rgba(0,0,0,0.2);
+  --shadow-elevated:    0 4px 6px -1px rgba(0,0,0,0.4), 0 2px 4px -2px rgba(0,0,0,0.3);
+}
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Typography scale ─────────────────────────────────────────────────────── */
+h1, h2, h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  line-height: 1.2;
+}
+
+h4, h5, h6 {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
+}
+
+/* ── Skeleton loader ─────────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-subtle) 25%,
+    var(--color-border-subtle) 50%,
+    var(--color-bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton 1.8s ease-in-out infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes skeleton {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Focus ring (accessible, not ugly browser default) ───────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* ── Selection ───────────────────────────────────────────────────────────── */
+::selection {
+  background-color: rgba(217, 119, 6, 0.2);
+  color: var(--color-text);
+}
+
+/* ── Recharts overrides ──────────────────────────────────────────────────── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: var(--color-border-subtle);
+}
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: var(--color-bg-surface) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-elevated) !important;
+  color: var(--color-text) !important;
+}
+
+/* ── Agent trace panel ───────────────────────────────────────────────────── */
+.trace-step {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.trace-step::before {
+  content: '';
+  position: absolute;
+  left: 0.375rem;
+  top: 1.25rem;
+  bottom: -0.25rem;
+  width: 1px;
+  background: var(--color-border);
+}
+.trace-step:last-child::before {
+  display: none;
+}
+
+/* ── Command palette backdrop ────────────────────────────────────────────── */
+[cmdk-overlay] {
+  background: rgba(20, 31, 28, 0.6);
+  backdrop-filter: blur(4px);
+}
+[cmdk-dialog] {
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-elevated);
+}
+
+/* ── Table ───────────────────────────────────────────────────────────────── */
+.data-table-container {
+  overflow: auto;
+  max-height: 600px;
+}
+.data-table thead {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--color-bg-subtle);
+}
+.data-table th {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+.data-table th:hover {
+  color: var(--color-text);
+  background: var(--color-bg-subtle);
+}
+.data-table td {
+  font-size: 0.8125rem;
+  padding: 0.5rem 0.875rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+.data-table tr:hover td {
+  background: var(--color-bg-elevated);
+}
+
+/* ── AQI color coding ────────────────────────────────────────────────────── */
+.aqi-good     { color: #2D6A5C; }
+.aqi-moderate { color: #CA8A04; }
+.aqi-unhealthy-sg { color: #D97706; }
+.aqi-unhealthy { color: #C05621; }
+.aqi-very-unhealthy { color: #C73010; }
+.aqi-hazardous { color: #6B4E8A; }
