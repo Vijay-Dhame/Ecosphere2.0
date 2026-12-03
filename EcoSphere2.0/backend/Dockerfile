@@ -9,6 +9,7 @@ COPY backend/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0+cpu' \
     && pip install --no-cache-dir -r /tmp/requirements.txt
 COPY backend backend
+RUN sed -i 's/\r$//' /app/backend/start-server.sh && chmod 0755 /app/backend/start-server.sh
 COPY agents agents
 COPY data data
 RUN mkdir -p /state/chroma /app/data/rag/corpus /app/reports/output /app/uploads/pdfs \
